@@ -1,9 +1,10 @@
 package vs.sociemutuapersistencia.firebase;
 
+import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.QueryDocumentSnapshot;
+import com.google.cloud.firestore.QuerySnapshot;
 import com.google.firebase.cloud.FirestoreClient;
-import java.sql.Date;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -51,7 +52,9 @@ public class SocioRepositoryFirebaseImpl implements ISocioRepository {
         List<Socio> socios = new ArrayList<>();
         
         try {
-            List<QueryDocumentSnapshot> documents = db.collection("socios").get().get().getDocuments();
+            ApiFuture<QuerySnapshot> future = db.collection("socios").orderBy("id_local", com.google.cloud.firestore.Query.Direction.ASCENDING).get();
+            
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
             
             for(QueryDocumentSnapshot doc : documents) {
                 Socio socio = new Socio();

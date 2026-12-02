@@ -67,7 +67,7 @@ public class MainView extends javax.swing.JFrame {
     }
     
     private void manejarElementosVisuales() {
-         this.anios = this.mensualidadRepo.obtenerAnios();
+        this.anios = this.mensualidadRepo.obtenerAnios();
         Date hoy = new Date(System.currentTimeMillis());
         this.indexAnios = anios.indexOf(String.valueOf(hoy.toLocalDate().getYear()));
         
@@ -215,7 +215,7 @@ public class MainView extends javax.swing.JFrame {
         btnAgregarMensualidad = new javax.swing.JButton();
         menuBar = new javax.swing.JMenuBar();
         fileMenu = new javax.swing.JMenu();
-        openMenuItem = new javax.swing.JMenuItem();
+        syncMenu = new javax.swing.JMenuItem();
         saveMenuItem = new javax.swing.JMenuItem();
         saveAsMenuItem = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
@@ -226,6 +226,7 @@ public class MainView extends javax.swing.JFrame {
         tablesMenu = new javax.swing.JMenu();
         iglesiasTableMenu = new javax.swing.JMenuItem();
         sociosTableMenu = new javax.swing.JMenuItem();
+        jMenuItem3 = new javax.swing.JMenuItem();
         utilMenu = new javax.swing.JMenu();
         cutMenuItem = new javax.swing.JMenuItem();
         copyMenuItem = new javax.swing.JMenuItem();
@@ -235,7 +236,7 @@ public class MainView extends javax.swing.JFrame {
         jMenuItem2.setText("jMenuItem2");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Sociedad Mutualista IAFCJ v 1.0");
+        setTitle("Sociedad Mutualista IAFCJ");
         setResizable(false);
 
         lblAnio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -385,9 +386,10 @@ public class MainView extends javax.swing.JFrame {
 
         fileMenu.setText("Archivo");
 
-        openMenuItem.setMnemonic('o');
-        openMenuItem.setText("Open");
-        fileMenu.add(openMenuItem);
+        syncMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        syncMenu.setMnemonic('o');
+        syncMenu.setText("Sincronizar datos");
+        fileMenu.add(syncMenu);
 
         saveMenuItem.setMnemonic('s');
         saveMenuItem.setText("Save");
@@ -426,6 +428,9 @@ public class MainView extends javax.swing.JFrame {
         sociosTableMenu.setText("Socios");
         sociosTableMenu.addActionListener(this::sociosTableMenuActionPerformed);
         tablesMenu.add(sociosTableMenu);
+
+        jMenuItem3.setText("Mensualidades");
+        tablesMenu.add(jMenuItem3);
 
         adminMenu.add(tablesMenu);
 
@@ -505,11 +510,14 @@ public class MainView extends javax.swing.JFrame {
 
     private void btnAgregarMensualidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarMensualidadActionPerformed
         MensualidadView mw = new MensualidadView(this, true, new MensualidadDTO(), new IglesiaDTO(), Operations.AGREGAR, this.cuota);
+        mw.setLocationRelativeTo(this);
         mw.setVisible(true);
+        this.actualizarAnioYMeses();
     }//GEN-LAST:event_btnAgregarMensualidadActionPerformed
 
     private void IglesiaAdminMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IglesiaAdminMenuActionPerformed
         IglesiaView iv = new IglesiaView(this, true, new IglesiaDTO(), Operations.AGREGAR);
+        iv.setLocationRelativeTo(this);
         iv.setVisible(true);
     }//GEN-LAST:event_IglesiaAdminMenuActionPerformed
 
@@ -538,11 +546,13 @@ public class MainView extends javax.swing.JFrame {
 
     private void iglesiasTableMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_iglesiasTableMenuActionPerformed
         IglesiasTableView itv = new IglesiasTableView(this, true);
+        itv.setLocationRelativeTo(this);
         itv.setVisible(true);
     }//GEN-LAST:event_iglesiasTableMenuActionPerformed
 
     private void sociosTableMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sociosTableMenuActionPerformed
         SociosTableView stv = new SociosTableView(this, true);
+        stv.setLocationRelativeTo(this);
         stv.setVisible(true);
     }//GEN-LAST:event_sociosTableMenuActionPerformed
 
@@ -601,6 +611,7 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JList<IglesiaDTO> lIglesias;
@@ -613,12 +624,12 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JLabel lblPastor;
     private javax.swing.JLabel lblTotal;
     private javax.swing.JMenuBar menuBar;
-    private javax.swing.JMenuItem openMenuItem;
     private javax.swing.JPanel propertiesPanel;
     private javax.swing.JPanel resumePanel;
     private javax.swing.JMenuItem saveAsMenuItem;
     private javax.swing.JMenuItem saveMenuItem;
     private javax.swing.JMenuItem sociosTableMenu;
+    private javax.swing.JMenuItem syncMenu;
     private javax.swing.JMenu tablesMenu;
     private javax.swing.JMenu utilMenu;
     // End of variables declaration//GEN-END:variables

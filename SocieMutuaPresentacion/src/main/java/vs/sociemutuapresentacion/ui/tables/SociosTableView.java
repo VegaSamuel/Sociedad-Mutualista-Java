@@ -7,12 +7,10 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import vs.sociemutuadominio.interfaces.ISocioRepository;
 import vs.sociemutuadominio.models.Socio;
-import vs.sociemutuadto.dto.IglesiaDTO;
 import vs.sociemutuadto.dto.SocioDTO;
 import vs.sociemutuadto.mapper.SocioDTOMapper;
 import vs.sociemutuapersistencia.persistence.SocioRepositoryImpl;
 import vs.sociemutuapresentacion.enums.Operations;
-import vs.sociemutuapresentacion.ui.IglesiaView;
 import vs.sociemutuapresentacion.ui.SocioView;
 import vs.sociemutuapresentacion.utils.TableManager;
 
@@ -179,12 +177,14 @@ public class SociosTableView extends javax.swing.JDialog {
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         SocioDTO socio = this.socios.get(this.socioTable.getSelectedRow());
         SocioView sv = new SocioView(JOptionPane.getFrameForComponent(this), true, null, socio, Operations.ACTUALIZAR, null);
+        sv.setLocationRelativeTo(this);
         sv.setVisible(true);
         this.ObtenerSociosYCargar();
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         SocioView sv = new SocioView(JOptionPane.getFrameForComponent(this), true, null, new SocioDTO(), Operations.ACTUALIZAR, null);
+        sv.setLocationRelativeTo(this);
         sv.setVisible(true);
         this.ObtenerSociosYCargar();
     }//GEN-LAST:event_btnAgregarActionPerformed

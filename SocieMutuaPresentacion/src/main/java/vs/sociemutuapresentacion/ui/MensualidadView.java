@@ -99,7 +99,7 @@ public class MensualidadView extends javax.swing.JDialog {
         this.setTitle("Mensualidad");
         
         if(this.mensualidad.getIglesiaId() == null) {  
-            this.lblInfo.setText(this.mensualidad.getMes() + " " + this.mensualidad.getAnio());
+            this.lblFecha.setText(this.mensualidad.getMes() + " " + this.mensualidad.getAnio());
             
             this.lblNPagan.setText("");
             this.txtAbonos.setEnabled(false);
@@ -182,6 +182,7 @@ public class MensualidadView extends javax.swing.JDialog {
         });
         
         this.btnSearchIglesia.putClientProperty("JButton.buttonType", "toolBarButton");
+        this.btnPickDate.putClientProperty("JButton.buttonType", "toolBarButton");
     }
     
     /**
@@ -212,6 +213,18 @@ public class MensualidadView extends javax.swing.JDialog {
         }
     }
     
+    private void manejarCambioFecha(String fecha) {
+        this.mensualidad.setMes(fecha.substring(0, fecha.lastIndexOf(" ")));
+        this.mensualidad.setAnio(fecha.substring(fecha.lastIndexOf(" ") + 1));
+    }
+    
+    private void borrarDatos() {
+        this.operacion = Operations.AGREGAR;
+        this.txtAbonos.setText("");
+        this.txtDefunciones.setText("");
+        this.bloqueo = false;
+    }
+    
     private boolean camposCorrectos() {
         if(this.txtAbonos.getText().equalsIgnoreCase("")) {
             JOptionPane.showMessageDialog(
@@ -234,34 +247,6 @@ public class MensualidadView extends javax.swing.JDialog {
         }
         
         return true;
-    }
-    
-    /**
-     * Muestra un mensaje de error en la pantalla.
-     * @param info Mensaje a mostrar.
-     * @param motivo De donde viene el error (Se muestra en cabecera).
-     */
-    private void mostrarError(String info, String motivo) {
-        JOptionPane.showMessageDialog(
-            this, 
-            info,
-            "Mensualidad | " + motivo,
-            JOptionPane.INFORMATION_MESSAGE
-        );
-    }
-    
-    /**
-     * Muestra informacion en la pantalla.
-     * @param info Mensaje a mostrar.
-     * @param motivo De donde viene la informacion (Se muestra en cabecera).
-     */
-    private void mostrarInfo(String info, String motivo) {
-        JOptionPane.showMessageDialog(
-                this, 
-                info,
-                "Mensualidad | " + motivo,
-                JOptionPane.INFORMATION_MESSAGE
-            );
     }
 
     /**
@@ -289,9 +274,10 @@ public class MensualidadView extends javax.swing.JDialog {
         jPanel2 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        lblInfo = new javax.swing.JLabel();
+        lblFecha = new javax.swing.JLabel();
         btnSearchIglesia = new javax.swing.JButton();
         lblIglesia = new javax.swing.JLabel();
+        btnPickDate = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Mensualidades");
@@ -360,13 +346,16 @@ public class MensualidadView extends javax.swing.JDialog {
 
         jLabel9.setText("Pagan");
 
-        lblInfo.setText("fecha");
+        lblFecha.setText("fecha");
 
         btnSearchIglesia.setText("...");
         btnSearchIglesia.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnSearchIglesia.addActionListener(this::btnSearchIglesiaActionPerformed);
 
         lblIglesia.setText("Iglesia");
+
+        btnPickDate.setText("...");
+        btnPickDate.addActionListener(this::btnPickDateActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -377,7 +366,10 @@ public class MensualidadView extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(lblInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblFecha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnPickDate)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -420,11 +412,16 @@ public class MensualidadView extends javax.swing.JDialog {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(4, 4, 4)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblInfo)
-                    .addComponent(btnSearchIglesia)
-                    .addComponent(lblIglesia))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblFecha)
+                            .addComponent(btnSearchIglesia)
+                            .addComponent(lblIglesia)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnPickDate)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -484,7 +481,7 @@ public class MensualidadView extends javax.swing.JDialog {
         if(this.operacion.equals(Operations.AGREGAR)) {
             MensualidadDTO mDto = new MensualidadDTO();
             
-            String[] fecha = this.lblInfo.getText().split(" ");
+            String[] fecha = this.lblFecha.getText().split(" ");
             
             mDto.setMes(fecha[0]);
             mDto.setAnio(fecha[1]);
@@ -534,6 +531,7 @@ public class MensualidadView extends javax.swing.JDialog {
 
     private void btnSearchIglesiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchIglesiaActionPerformed
         IglesiaSearcherView isv = new IglesiaSearcherView(JOptionPane.getFrameForComponent(this), true, this.iglesia);
+        isv.setLocationRelativeTo(this);
         isv.setVisible(true);
         if(this.iglesia.getId() != null) {
             this.actualizarDatosIglesia();
@@ -541,8 +539,51 @@ public class MensualidadView extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnSearchIglesiaActionPerformed
 
+    private void btnPickDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPickDateActionPerformed
+        DatePicker dp = new DatePicker(JOptionPane.getFrameForComponent(this), true, this.mensualidadRepo.obtenerAnios(), this.lblFecha);
+        dp.setLocationRelativeTo(this);
+        dp.setVisible(true);
+        
+        this.manejarCambioFecha(this.lblFecha.getText());
+        this.borrarDatos();
+        
+        if(this.iglesia.getId() != null) {
+            this.actualizarDatosIglesia();
+            this.manejarElementosVisuales();
+        }
+    }//GEN-LAST:event_btnPickDateActionPerformed
+     
+    /**
+     * Muestra un mensaje de error en la pantalla.
+     * @param info Mensaje a mostrar.
+     * @param motivo De donde viene el error (Se muestra en cabecera).
+     */
+    private void mostrarError(String info, String motivo) {
+        JOptionPane.showMessageDialog(
+            this, 
+            info,
+            "Mensualidad | " + motivo,
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+    
+    /**
+     * Muestra informacion en la pantalla.
+     * @param info Mensaje a mostrar.
+     * @param motivo De donde viene la informacion (Se muestra en cabecera).
+     */
+    private void mostrarInfo(String info, String motivo) {
+        JOptionPane.showMessageDialog(
+                this, 
+                info,
+                "Mensualidad | " + motivo,
+                JOptionPane.INFORMATION_MESSAGE
+            );
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnConfirmacion;
+    private javax.swing.JButton btnPickDate;
     private javax.swing.JButton btnSearchIglesia;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -556,8 +597,8 @@ public class MensualidadView extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JList<SocioDTO> lSocios;
     private javax.swing.JLabel lblCargos;
+    private javax.swing.JLabel lblFecha;
     private javax.swing.JLabel lblIglesia;
-    private javax.swing.JLabel lblInfo;
     private javax.swing.JLabel lblNPagan;
     private javax.swing.JTextField txtAbonos;
     private javax.swing.JTextField txtDefunciones;

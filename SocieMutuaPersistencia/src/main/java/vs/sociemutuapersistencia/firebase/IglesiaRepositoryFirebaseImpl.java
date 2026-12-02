@@ -1,7 +1,9 @@
 package vs.sociemutuapersistencia.firebase;
 
+import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.QueryDocumentSnapshot;
+import com.google.cloud.firestore.QuerySnapshot;
 import com.google.firebase.cloud.FirestoreClient;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,7 +47,9 @@ public class IglesiaRepositoryFirebaseImpl implements IIglesiaRepository {
         List<Iglesia> iglesias = new ArrayList<>();
         
         try {
-            List<QueryDocumentSnapshot> documents = db.collection("iglesias").get().get().getDocuments();
+            ApiFuture<QuerySnapshot> future = db.collection("iglesias").orderBy("id_local", com.google.cloud.firestore.Query.Direction.ASCENDING).get();
+            
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
             
             for(QueryDocumentSnapshot doc : documents) {
                 Iglesia iglesia = new Iglesia();

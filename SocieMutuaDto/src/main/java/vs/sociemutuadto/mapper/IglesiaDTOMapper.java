@@ -57,7 +57,7 @@ public class IglesiaDTOMapper {
      * @return Lista de DTOs de Socios.
      */
     public static List<SocioDTO> convertSociosToDTOList(List<Socio> socios) {
-        if(socios == null) return null;
+        if(socios == null) return new ArrayList();
         List<SocioDTO> dtos = new ArrayList();
         
         for (Socio socio : socios) {
@@ -73,7 +73,7 @@ public class IglesiaDTOMapper {
      * @return Lista de Socios que pertecen a la Iglesia.
      */
     public static List<Socio> convertSociosToEntityList(List<SocioDTO> dtos) {
-        if(dtos == null) return null;
+        if(dtos == null) return new ArrayList();
         List<Socio> socios = new ArrayList();
         
         for (SocioDTO dto : dtos) {

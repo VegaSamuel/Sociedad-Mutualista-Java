@@ -40,6 +40,7 @@ public class SocioView extends javax.swing.JDialog {
     }
     
     private void manejarElementosVisuales() {
+        this.setTitle("Socios");
         this.txtIglesia.setEnabled(false);
         
         if(operacion.equals(Operations.AGREGAR)) {

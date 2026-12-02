@@ -398,6 +398,7 @@ public class IglesiaView extends javax.swing.JDialog {
         
         this.iglesia.setNombre(this.txtNombre.getText());
         SociosIglesiaView siv = new SociosIglesiaView(JOptionPane.getFrameForComponent(this), true, iglesia, Operations.ASIGNACION);
+        siv.setLocationRelativeTo(this);
         siv.setVisible(true);
     }//GEN-LAST:event_btnEditSociosActionPerformed
 

@@ -1,10 +1,11 @@
 package vs.sociemutuapersistencia.firebase;
 
+import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.QueryDocumentSnapshot;
+import com.google.cloud.firestore.QuerySnapshot;
 import com.google.firebase.cloud.FirestoreClient;
 import java.util.ArrayList;
-import java.sql.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,7 +54,9 @@ public class MensualidadRepositoryFirebaseImpl implements IMensualidadRepository
         List<Mensualidad> mensualidades = new ArrayList<>();
         
         try {
-            List<QueryDocumentSnapshot> documents = db.collection("mensualidades").get().get().getDocuments();
+            ApiFuture<QuerySnapshot> future = db.collection("mensualidades").orderBy("id_local", com.google.cloud.firestore.Query.Direction.ASCENDING).get();
+            
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
             
             for(QueryDocumentSnapshot doc : documents) {
                 Mensualidad mensualidad = new Mensualidad();
